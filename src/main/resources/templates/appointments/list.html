@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Appointments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('appointments')}"></nav>
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1 class="page-title">Appointments</h1>
+        <a class="btn btn-primary" th:href="@{/appointments/new}">Book appointment</a>
+    </div>
+    <div class="card"><div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>When</th><th>Pet</th><th>Doctor</th><th>Reason</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="a : ${appointments}">
+                <td th:text="${a.displayTime}"></td>
+                <td th:text="${a.pet.name}"></td>
+                <td th:text="${a.vet.fullName}"></td>
+                <td th:text="${a.reason}"></td>
+                <td><span class="badge"
+                          th:classappend="${a.status.name() == 'SCHEDULED'} ? 'bg-primary' : (${a.status.name() == 'COMPLETED'} ? 'bg-success' : 'bg-secondary')"
+                          th:text="${a.status}"></span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/appointments/{id}/edit(id=${a.id})}">Edit</a>
+                    <form class="d-inline" th:action="@{/appointments/{id}/delete(id=${a.id})}" method="post"
+                          data-confirm="Delete this appointment?">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(appointments)}"><td colspan="6" class="text-muted p-3">No appointments yet.</td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

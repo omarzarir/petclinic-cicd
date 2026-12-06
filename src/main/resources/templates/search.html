@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Search')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('')}"></nav>
+<div class="container">
+    <h1 class="page-title">Search records</h1>
+    <form class="row g-2 mb-4" th:action="@{/search}" method="get">
+        <div class="col-md-8"><input class="form-control" name="q" th:value="${q}" placeholder="Owner name, pet name, species, breed, doctor or specialty"></div>
+        <div class="col-auto"><button class="btn btn-primary" type="submit">Search</button></div>
+    </form>
+    <div th:if="${q != null and !#strings.isEmpty(q)}">
+        <h2 class="h5">Owners (<span th:text="${#lists.size(owners)}">0</span>)</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item" th:each="o : ${owners}">
+                <a th:href="@{/owners/{id}(id=${o.id})}" th:text="${o.fullName}"></a>
+                <span class="text-muted" th:text="' - ' + ${o.city} + ', ' + ${o.telephone}"></span>
+            </li>
+            <li class="list-group-item text-muted" th:if="${#lists.isEmpty(owners)}">No matching owners.</li>
+        </ul>
+        <h2 class="h5">Pets (<span th:text="${#lists.size(pets)}">0</span>)</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item" th:each="p : ${pets}">
+                <span th:text="${p.name}"></span>
+                <span class="text-muted" th:text="' - ' + ${p.species} + ' / owner: '"></span>
+                <a th:href="@{/owners/{id}(id=${p.owner.id})}" th:text="${p.owner.fullName}"></a>
+            </li>
+            <li class="list-group-item text-muted" th:if="${#lists.isEmpty(pets)}">No matching pets.</li>
+        </ul>
+        <h2 class="h5">Veterinarians (<span th:text="${#lists.size(vets)}">0</span>)</h2>
+        <ul class="list-group mb-4">
+            <li class="list-group-item" th:each="v : ${vets}" th:text="${v.fullName} + ' - ' + ${v.specialty}"></li>
+            <li class="list-group-item text-muted" th:if="${#lists.isEmpty(vets)}">No matching doctors.</li>
+        </ul>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

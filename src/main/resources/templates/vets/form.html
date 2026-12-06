@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Veterinarian')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('vets')}"></nav>
+<div class="container" style="max-width:720px;">
+    <h1 class="page-title" th:text="${vet.id == null} ? 'Add doctor' : 'Edit doctor'">Doctor</h1>
+    <div class="card"><div class="card-body">
+        <form th:action="@{/vets/save}" th:object="${vet}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="firstName">First name</label>
+                    <input class="form-control" id="firstName" th:field="*{firstName}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{firstName}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="lastName">Last name</label>
+                    <input class="form-control" id="lastName" th:field="*{lastName}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{lastName}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="specialty">Specialty</label>
+                    <input class="form-control" id="specialty" th:field="*{specialty}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{specialty}"></div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-link" th:href="@{/vets}">Cancel</a>
+            </div>
+        </form>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

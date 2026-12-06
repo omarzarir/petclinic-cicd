@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Visit')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('visits')}"></nav>
+<div class="container" style="max-width:720px;">
+    <h1 class="page-title" th:text="${visit.id == null} ? 'Record visit' : 'Edit visit'">Visit</h1>
+    <div class="card"><div class="card-body">
+        <form th:action="@{/visits/save}" th:object="${visit}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="petId">Pet</label>
+                    <select class="form-select" id="petId" name="petId" th:classappend="${#fields.hasErrors('pet')} ? 'is-invalid'">
+                        <option value="">-- select pet --</option>
+                        <option th:each="p : ${pets}" th:value="${p.id}" th:text="${p.label}" th:selected="${p.id == selectedPetId}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{pet}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="vetId">Doctor (optional)</label>
+                    <select class="form-select" id="vetId" name="vetId">
+                        <option value="">-- none --</option>
+                        <option th:each="v : ${vets}" th:value="${v.id}" th:text="${v.fullName}" th:selected="${v.id == selectedVetId}"></option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="visitDate">Visit date</label>
+                    <input class="form-control" id="visitDate" type="date" th:field="*{visitDate}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{visitDate}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" rows="3" th:field="*{description}" th:errorclass="is-invalid"></textarea>
+                    <div class="invalid-feedback" th:errors="*{description}"></div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-link" th:href="@{/visits}">Cancel</a>
+            </div>
+        </form>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

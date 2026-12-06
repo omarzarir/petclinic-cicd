@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('home')}"></nav>
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="container">
+    <h1 class="page-title">Dashboard</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Owners</div><div class="stat-number" th:text="${ownerCount}">0</div></div></div></div>
+        <div class="col-6 col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Pets</div><div class="stat-number" th:text="${petCount}">0</div></div></div></div>
+        <div class="col-6 col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Veterinarians</div><div class="stat-number" th:text="${vetCount}">0</div></div></div></div>
+        <div class="col-6 col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Visits</div><div class="stat-number" th:text="${visitCount}">0</div></div></div></div>
+        <div class="col-6 col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Appointments</div><div class="stat-number" th:text="${appointmentCount}">0</div></div></div></div>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card"><div class="card-body">
+                <h5 class="card-title">Recent visits</h5>
+                <table class="table table-sm">
+                    <thead><tr><th>Date</th><th>Pet</th><th>Reason</th></tr></thead>
+                    <tbody>
+                    <tr th:each="v : ${recentVisits}">
+                        <td th:text="${v.visitDate}"></td>
+                        <td th:text="${v.pet.name}"></td>
+                        <td th:text="${v.description}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentVisits)}"><td colspan="3" class="text-muted">No visits recorded.</td></tr>
+                    </tbody>
+                </table>
+            </div></div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card"><div class="card-body">
+                <h5 class="card-title">Upcoming appointments</h5>
+                <table class="table table-sm">
+                    <thead><tr><th>When</th><th>Pet</th><th>Doctor</th></tr></thead>
+                    <tbody>
+                    <tr th:each="a : ${upcomingAppointments}">
+                        <td th:text="${a.displayTime}"></td>
+                        <td th:text="${a.pet.name}"></td>
+                        <td th:text="${a.vet.fullName}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(upcomingAppointments)}"><td colspan="3" class="text-muted">No upcoming appointments.</td></tr>
+                    </tbody>
+                </table>
+            </div></div>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

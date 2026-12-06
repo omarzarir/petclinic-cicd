@@ -1,0 +1,8 @@
+body { background-color: #f4f6f9; }
+.navbar-brand { font-weight: 700; letter-spacing: .3px; }
+.page-title { margin: 1.5rem 0 1rem; font-weight: 600; color: #1f3a5f; }
+.stat-card { border: 0; border-left: 5px solid #1f3a5f; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.stat-card .stat-number { font-size: 2rem; font-weight: 700; color: #1f3a5f; }
+.table thead th { background-color: #1f3a5f; color: #fff; border: 0; }
+.card { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+footer { margin-top: 3rem; padding: 1rem 0; color: #6c757d; font-size: .85rem; text-align: center; }

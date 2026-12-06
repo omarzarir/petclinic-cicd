@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Appointment')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('appointments')}"></nav>
+<div class="container" style="max-width:720px;">
+    <h1 class="page-title" th:text="${appointment.id == null} ? 'Book appointment' : 'Edit appointment'">Appointment</h1>
+    <div class="card"><div class="card-body">
+        <form th:action="@{/appointments/save}" th:object="${appointment}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="petId">Pet</label>
+                    <select class="form-select" id="petId" name="petId" th:classappend="${#fields.hasErrors('pet')} ? 'is-invalid'">
+                        <option value="">-- select pet --</option>
+                        <option th:each="p : ${pets}" th:value="${p.id}" th:text="${p.label}" th:selected="${p.id == selectedPetId}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{pet}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="vetId">Doctor</label>
+                    <select class="form-select" id="vetId" name="vetId" th:classappend="${#fields.hasErrors('vet')} ? 'is-invalid'">
+                        <option value="">-- select doctor --</option>
+                        <option th:each="v : ${vets}" th:value="${v.id}" th:text="${v.fullName}" th:selected="${v.id == selectedVetId}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{vet}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="appointmentDateTime">Date and time</label>
+                    <input class="form-control" id="appointmentDateTime" type="datetime-local" th:field="*{appointmentDateTime}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{appointmentDateTime}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="status">Status</label>
+                    <select class="form-select" id="status" th:field="*{status}">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="reason">Reason</label>
+                    <input class="form-control" id="reason" th:field="*{reason}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{reason}"></div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-link" th:href="@{/appointments}">Cancel</a>
+            </div>
+        </form>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

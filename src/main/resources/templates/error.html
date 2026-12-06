@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('')}"></nav>
+<div class="container">
+    <h1 class="page-title">Something went wrong</h1>
+    <div class="alert alert-warning">
+        <strong th:text="${status}">500</strong> -
+        <span th:text="${error}">Error</span>
+        <div th:if="${message}" th:text="${message}"></div>
+    </div>
+    <a class="btn btn-primary" th:href="@{/}">Back to dashboard</a>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

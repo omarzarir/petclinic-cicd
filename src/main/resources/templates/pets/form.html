@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Pet')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('pets')}"></nav>
+<div class="container" style="max-width:720px;">
+    <h1 class="page-title" th:text="${pet.id == null} ? 'Add pet' : 'Edit pet'">Pet</h1>
+    <div class="card"><div class="card-body">
+        <form th:action="@{/pets/save}" th:object="${pet}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="name">Name</label>
+                    <input class="form-control" id="name" th:field="*{name}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{name}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="ownerId">Owner</label>
+                    <select class="form-select" id="ownerId" name="ownerId" th:classappend="${#fields.hasErrors('owner')} ? 'is-invalid'">
+                        <option value="">-- select owner --</option>
+                        <option th:each="o : ${owners}" th:value="${o.id}" th:text="${o.fullName}" th:selected="${o.id == selectedOwnerId}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{owner}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="species">Species</label>
+                    <input class="form-control" id="species" th:field="*{species}" th:errorclass="is-invalid" placeholder="Dog, Cat, Bird...">
+                    <div class="invalid-feedback" th:errors="*{species}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="breed">Breed</label>
+                    <input class="form-control" id="breed" th:field="*{breed}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{breed}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="birthDate">Birth date</label>
+                    <input class="form-control" id="birthDate" type="date" th:field="*{birthDate}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{birthDate}"></div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-link" th:href="@{/pets}">Cancel</a>
+            </div>
+        </form>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Owner')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('owners')}"></nav>
+<div class="container" style="max-width:720px;">
+    <h1 class="page-title" th:text="${owner.id == null} ? 'Add owner' : 'Edit owner'">Owner</h1>
+    <div class="card"><div class="card-body">
+        <form th:action="@{/owners/save}" th:object="${owner}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="firstName">First name</label>
+                    <input class="form-control" id="firstName" th:field="*{firstName}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{firstName}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="lastName">Last name</label>
+                    <input class="form-control" id="lastName" th:field="*{lastName}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{lastName}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="address">Address</label>
+                    <input class="form-control" id="address" th:field="*{address}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{address}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="city">City</label>
+                    <input class="form-control" id="city" th:field="*{city}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{city}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="telephone">Telephone</label>
+                    <input class="form-control" id="telephone" th:field="*{telephone}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{telephone}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" th:field="*{email}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{email}"></div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-primary" type="submit">Save</button>
+                <a class="btn btn-link" th:href="@{/owners}">Cancel</a>
+            </div>
+        </form>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

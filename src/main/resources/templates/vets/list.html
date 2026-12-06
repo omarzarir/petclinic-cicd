@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Veterinarians')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('vets')}"></nav>
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1 class="page-title">Veterinary doctors</h1>
+        <a class="btn btn-primary" th:href="@{/vets/new}">Add doctor</a>
+    </div>
+    <div class="card"><div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Name</th><th>Specialty</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="v : ${vets}">
+                <td th:text="${v.fullName}"></td>
+                <td th:text="${v.specialty}"></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/vets/{id}/edit(id=${v.id})}">Edit</a>
+                    <form class="d-inline" th:action="@{/vets/{id}/delete(id=${v.id})}" method="post"
+                          data-confirm="Delete this veterinary doctor?">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(vets)}"><td colspan="3" class="text-muted p-3">No doctors yet.</td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Owners')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('owners')}"></nav>
+<div th:replace="~{fragments/layout :: messages}"></div>
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1 class="page-title">Pet owners</h1>
+        <a class="btn btn-primary" th:href="@{/owners/new}">Add owner</a>
+    </div>
+    <div class="card"><div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead><tr><th>Name</th><th>City</th><th>Telephone</th><th>Email</th><th>Pets</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="o : ${owners}">
+                <td><a th:href="@{/owners/{id}(id=${o.id})}" th:text="${o.fullName}"></a></td>
+                <td th:text="${o.city}"></td>
+                <td th:text="${o.telephone}"></td>
+                <td th:text="${o.email}"></td>
+                <td th:text="${#lists.size(o.pets)}"></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/owners/{id}/edit(id=${o.id})}">Edit</a>
+                    <form class="d-inline" th:action="@{/owners/{id}/delete(id=${o.id})}" method="post"
+                          data-confirm="Delete this owner and all their pets, visits and appointments?">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(owners)}"><td colspan="6" class="text-muted p-3">No owners yet.</td></tr>
+            </tbody>
+        </table>
+    </div></div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

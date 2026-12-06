@@ -1,0 +1,31 @@
+# Maven
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+
+# IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local databases and logs
+*.mv.db
+*.trace.db
+*.log
+
+# Secrets - never commit these
+*.pem
+*.key
+*.env
+.env
+
+docs/screenshots/

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - Pet Clinic'">Pet Clinic</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.2.3/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:fragment="navbar(active)" class="navbar navbar-expand-lg navbar-dark" style="background-color:#1f3a5f;">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Dr. Shawn's Pet Clinic</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:classappend="${active == 'home'} ? 'active'" th:href="@{/}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${active == 'owners'} ? 'active'" th:href="@{/owners}">Owners</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${active == 'pets'} ? 'active'" th:href="@{/pets}">Pets</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${active == 'vets'} ? 'active'" th:href="@{/vets}">Veterinarians</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${active == 'visits'} ? 'active'" th:href="@{/visits}">Visits</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${active == 'appointments'} ? 'active'" th:href="@{/appointments}">Appointments</a></li>
+            </ul>
+            <form class="d-flex" th:action="@{/search}" method="get">
+                <input class="form-control me-2" type="search" name="q" placeholder="Search records" aria-label="Search">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<div th:fragment="messages" class="container mt-3">
+    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+</div>
+<footer th:fragment="footer">
+    <div class="container">Pet Clinic Management System &middot; Bella Solutions &middot; CI/CD demo build</div>
+    <script th:src="@{/webjars/bootstrap/5.2.3/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/app.js}"></script>
+</footer>
+</body>
+</html>
